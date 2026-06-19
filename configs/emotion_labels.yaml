@@ -1,0 +1,62 @@
+# ─── Emotion / Style Taxonomy ─────────────────────────────────────────────────
+# Used by the LLM emotion tagger (script 05) and human reviewers.
+# Each label has: name, description, examples, anti-examples.
+
+labels:
+
+  neutral:
+    description: "Flat, unexpressive delivery. No strong vocal variation."
+    vocal_cues: ["monotone", "even pace", "no stress patterns"]
+    typical_content: ["reading aloud", "reciting facts"]
+    anti_examples: ["strong emphasis", "rising intonation for excitement"]
+
+  informative:
+    description: "Clear, structured delivery aimed at conveying information."
+    vocal_cues: ["measured pace", "clear articulation", "light emphasis on key terms"]
+    typical_content: ["lectures", "explainer videos", "tutorials"]
+    anti_examples: ["emotional outbursts", "storytelling drama"]
+
+  expressive:
+    description: "Emotionally rich delivery with clear vocal variation."
+    vocal_cues: ["pitch variation", "dynamic volume", "vivid prosody"]
+    typical_content: ["storytelling", "motivational content", "passionate talks"]
+    anti_examples: ["flat reading", "rote recitation"]
+
+  emphatic:
+    description: "Strong stress on specific words or phrases to drive a point home."
+    vocal_cues: ["heavy word stress", "pauses before key words", "deliberate pacing"]
+    typical_content: ["debate", "political speech", "call-to-action segments"]
+    anti_examples: ["uniform stress throughout"]
+
+  calm:
+    description: "Slow, relaxed, soothing delivery."
+    vocal_cues: ["low energy", "slow pace", "soft volume", "low pitch"]
+    typical_content: ["meditation guides", "bedtime stories", "reassuring explanations"]
+    anti_examples: ["rapid speech", "excitement"]
+
+  energetic:
+    description: "Fast, high-energy, enthusiastic delivery."
+    vocal_cues: ["fast pace", "high pitch variation", "strong prosody", "loud volume"]
+    typical_content: ["sports commentary", "hype content", "motivational bursts"]
+    anti_examples: ["calm explanations", "slow delivery"]
+
+  formal:
+    description: "Professional, structured, formal register."
+    vocal_cues: ["crisp pronunciation", "conservative intonation", "standard register"]
+    typical_content: ["news reading", "corporate presentations", "official announcements"]
+    anti_examples: ["slang", "casual filler words like 'you know'"]
+
+  conversational:
+    description: "Natural, casual, dialogue-like register."
+    vocal_cues: ["filler words", "informal contractions", "variable pace", "natural disfluencies"]
+    typical_content: ["podcasts", "vlogs", "casual interviews"]
+    anti_examples: ["scripted formal speech", "monotone reading"]
+
+# ─── Multi-label rules ────────────────────────────────────────────────────────
+# A segment CAN receive at most 2 labels.
+# Primary label is the dominant style; secondary label is an overlay.
+# Example: "informative+emphatic" for a lecture that stresses key points.
+
+primary_label_required: true
+max_labels_per_segment: 2
+separator: "+"

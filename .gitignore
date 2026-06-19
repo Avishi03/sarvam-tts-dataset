@@ -1,0 +1,38 @@
+# NEVER commit these
+.env
+*.pyc
+__pycache__/
+venv/
+.venv/
+
+# Large data files (upload to HF, not GitHub)
+data/raw/
+data/processed/
+data/segments/
+data/rejected/
+
+# Logs
+logs/
+
+# Generated outputs (keep templates, not generated files)
+reports/statistics/*.png
+reports/statistics/dataset_stats.json
+metadata/segments_raw.jsonl
+metadata/segments_transcribed.jsonl
+metadata/segments_with_emotions.jsonl
+metadata/segments_quality_scored.jsonl
+metadata/final_dataset.csv
+metadata/segments_en.jsonl
+metadata/segments_hi.jsonl
+metadata/validation_errors.jsonl
+README_HF.md
+
+# Keep review CSV (human work = precious)
+# metadata/review_queue.csv  ← intentionally NOT ignored
+
+# IDE
+.vscode/
+.idea/
+*.egg-info/
+dist/
+build/

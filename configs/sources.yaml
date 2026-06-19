@@ -1,0 +1,97 @@
+# ─── YouTube Audio Sources ────────────────────────────────────────────────────
+# Last updated: 2025-06-18
+# Analysis: See docs/SOURCE_ANALYSIS.md for full per-video assessment.
+#
+# IMPORTANT NOTE ON VIDEO 1 (en):
+#   Matt Abrahams speaks American English (Stanford, California accent).
+#   This is documented transparently in metadata via accent: "american_english".
+#   Sarvam en-IN ASR model still performs well on this accent variant.
+
+sources:
+
+  - url: "https://www.youtube.com/watch?v=HAnw168huqA"
+    language: en
+    speaker_id: spk_en_001
+    genre: lecture
+    expected_duration_min: 40
+    accent: american_english
+    audio_quality: high
+    single_speaker_confidence: high
+    known_issues:
+      - "Music intro: first 8 seconds"
+      - "Q&A section approx 00:35:00-00:40:00 has multiple speakers"
+      - "Audience laughter at approx 4min, 12min, 18min"
+    usable_speech_estimate_min: 27
+    notes: >
+      Stanford GSB lecture by Matt Abrahams. ~34M views. Single speaker
+      for main lecture body. American English accent documented in metadata.
+
+  - url: "https://www.youtube.com/watch?v=ZoqgAy3h4OM"
+    language: en
+    speaker_id: spk_en_002
+    genre: lecture
+    expected_duration_min: 18
+    accent: indian_english
+    audio_quality: medium_high
+    single_speaker_confidence: high
+    known_issues:
+      - "Light background noise in some sections"
+    usable_speech_estimate_min: 14
+    notes: >
+      Supplementary Indian English source. True en-IN accent.
+
+  - url: "https://www.youtube.com/watch?v=FQxXL41WlyU"
+    language: hi
+    speaker_id: spk_hi_001
+    genre: motivational_speech
+    expected_duration_min: 30
+    accent: hindi_standard
+    audio_quality: unknown
+    single_speaker_confidence: medium
+    known_issues:
+      - "Video not discoverable via web search; may be unlisted"
+      - "Audio quality unverified pre-download"
+    usable_speech_estimate_min: 20
+    fallback_on_error: true
+    notes: "Provided by assignment. Diarization will verify single-speaker."
+
+  - url: "https://www.youtube.com/watch?v=2KSXUJmC6YU"
+    language: hi
+    speaker_id: spk_hi_002
+    genre: motivational_speech
+    expected_duration_min: 30
+    accent: hindi_standard
+    audio_quality: unknown
+    single_speaker_confidence: medium
+    known_issues:
+      - "Video not discoverable via web search; verify accessibility first"
+    usable_speech_estimate_min: 20
+    fallback_on_error: true
+    notes: "Provided by assignment. Same caveats as FQxXL41WlyU."
+
+  - url: "https://www.youtube.com/watch?v=fLeJJPxua3E"
+    language: hi
+    speaker_id: spk_hi_003
+    genre: lecture
+    expected_duration_min: 20
+    accent: hindi_standard
+    audio_quality: medium_high
+    single_speaker_confidence: high
+    known_issues: []
+    usable_speech_estimate_min: 16
+    fallback_enabled: true
+    notes: "Fallback Hindi source. Set fallback_enabled: true if needed."
+
+targets:
+  english_minutes: 30
+  hindi_minutes: 30
+  buffer_factor: 1.5
+  min_segments: 40
+
+rejection_budget:
+  multi_speaker_pct: 15
+  music_overlap_pct: 5
+  low_snr_pct: 10
+  too_short_pct: 8
+  human_review_pct: 12
+  total_expected_loss_pct: 50

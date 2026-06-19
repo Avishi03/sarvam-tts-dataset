@@ -1,0 +1,66 @@
+# ─── Pipeline Configuration ───────────────────────────────────────────────────
+
+audio:
+  sample_rate: 16000          # Hz — required for ASR
+  channels: 1                 # mono
+  format: wav
+  bit_depth: 16
+
+segmentation:
+  min_duration_sec: 15.0
+  max_duration_sec: 60.0
+  silence_threshold_db: -40   # dB below which counts as silence
+  min_silence_len_ms: 500     # minimum silence gap for split
+  overlap_allowed: false
+
+quality:
+  min_snr_db: 15.0            # signal-to-noise ratio floor
+  min_confidence: 0.75        # ASR confidence floor
+  max_wer_self: 0.15          # self-WER sanity threshold
+  music_energy_threshold: 0.3 # reject if music energy fraction > this
+  min_speech_ratio: 0.70      # fraction of segment that must be speech
+
+targets:
+  english_minutes: 30
+  hindi_minutes: 30
+  buffer_factor: 1.5          # download 1.5× target to allow for rejections
+
+diarization:
+  model: "sarvam-diarize-v1"
+  min_speakers: 1
+  max_speakers: 5
+  single_speaker_confidence_threshold: 0.85
+
+asr:
+  model_en: "saarika:v2"      # Sarvam ASR model for Indian English
+  model_hi: "saarika:v2"      # Sarvam ASR model for Hindi
+  language_en: "en-IN"
+  language_hi: "hi-IN"
+
+emotion:
+  llm_model: "sarvam-2b-it"
+  labels:
+    - neutral
+    - informative
+    - expressive
+    - emphatic
+    - calm
+    - energetic
+    - formal
+    - conversational
+  batch_size: 10              # transcripts per LLM call
+
+huggingface:
+  private: false
+  license: "cc-by-4.0"
+  language_tags:
+    - en-IN
+    - hi-IN
+  task: "text-to-speech"
+  tags:
+    - tts
+    - indian-english
+    - hindi
+    - speech
+    - single-speaker
+    - sarvam
